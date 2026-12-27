@@ -1,15 +1,21 @@
 <!doctype html><html lang=fi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Lilja</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#334565;font:600 17px ui-rounded,"Trebuchet MS",sans-serif;text-align:center;background:linear-gradient(#98defb,#fff9df 78%) fixed}body:before,body:after{content:"";position:fixed;bottom:-24vh;left:-30%;width:145%;height:55vh;border-radius:50%;background:#a9dfac;z-index:-2;transform:rotate(7deg)}body:after{background:linear-gradient(#ceee96,#87cf97);transform:rotate(-7deg);left:-10%;bottom:-30vh}
-main{min-height:100svh;display:grid;align-content:center;justify-items:center;padding:56px 10px 24px}button{border:none;background:#fffdf4;border-radius:36px;padding:12px 19px;font:inherit;color:inherit;cursor:pointer;box-shadow:0 5px #39497624;touch-action:manipulation}button:active{translate:0 3px}#sound,#back{position:absolute;top:12px;right:12px;z-index:2}#back{right:auto;left:12px}h1{font:1000 clamp(58px,10vw,112px)/1 system-ui;letter-spacing:-.07em;margin:0;color:#6954b2;-webkit-text-stroke:9px white;paint-order:stroke;text-shadow:0 8px #93a6d0;transform:rotate(-4deg)}h2{font-size:clamp(20px,3vw,30px);margin:26px 0 12px}
+main{min-height:100svh;display:grid;align-content:center;justify-items:center;padding:56px 10px 24px}button{border:none;background:#fffdf4;border-radius:36px;padding:12px 19px;font:inherit;color:inherit;cursor:pointer;box-shadow:0 5px #39497624;touch-action:manipulation}button:active{translate:0 3px}#mix,#back{position:absolute;top:12px;right:12px;z-index:2}#back{right:auto;left:12px}h1{font:1000 clamp(58px,10vw,112px)/1 system-ui;letter-spacing:-.07em;margin:0;color:#6954b2;-webkit-text-stroke:9px white;paint-order:stroke;text-shadow:0 8px #93a6d0;transform:rotate(-4deg)}h2{font-size:clamp(20px,3vw,30px);margin:26px 0 12px}
 #friends{display:flex;justify-content:center;flex-wrap:wrap;width:min(100%,1150px);margin:2vh 0 5vh}#friends button{background:none;box-shadow:none;padding:0;width:16.66%;transition:.25s}#friends button:hover{transform:translateY(-9px) rotate(3deg)}b{display:inline-block;background:ivory;padding:7px 21px;border-radius:24px;box-shadow:0 4px #38566822}svg{display:block;width:100%;overflow:visible}#hero{width:min(90vw,49svh,490px);margin:auto}#ask{background:#604bb3;color:white;font-size:21px;padding:16px 28px;box-shadow:0 6px #49368d}small{display:block;margin:20px auto 0;max-width:90vw;font-size:14px}#tools{margin:22px auto 0;display:flex;gap:6px;justify-content:center}#tools button{padding:10px 13px;font-size:15px}
 .cloud{position:fixed;top:20%;left:5%;width:15vw;height:4vw;background:#ffffffb0;border-radius:50px;z-index:-1}.cloud:before,.cloud:after{content:"";position:absolute;background:white;width:44%;aspect-ratio:1;border-radius:50%;bottom:0;left:12%}.cloud:after{left:45%;width:32%}.other{left:81%;top:30%;scale:.7}.flower{position:fixed;z-index:-1;color:ivory;font-size:32px}
 .head,.eyes,.arm,.face{transform-origin:100px 135px}.head{animation:breathe 3s ease-in-out infinite}.eyes{transform-origin:100px 87px;animation:blink 4s infinite}.yes .head{animation:nod .55s 3}.no .face{animation:shake .62s 3}.no .head{animation:turn .62s 3}.arm{transform-origin:159px 130px}.wave .arm{animation:wave .55s 3}.happy,.sad,.yes .normal,.joy .normal,.blue .normal,.no .normal{display:none}.yes .happy,.joy .happy,.blue .sad,.no .sad{display:block}
 @keyframes breathe{50%{transform:translateY(-3px)}}@keyframes blink{47%,53%{transform:none}50%{transform:scaleY(.08)}}@keyframes nod{50%{transform:translateY(12px) scaleY(.83)}}@keyframes shake{25%{transform:translateX(-15px) scaleX(.85)}75%{transform:translateX(15px) scaleX(.85)}}@keyframes turn{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}@keyframes wave{10%,90%{transform:rotate(-90deg)}50%{transform:rotate(-135deg)}}
 @media(max-width:720px){#friends button{width:33%}#friends{margin:0 0 16px;row-gap:16px}b{padding:6px 15px}main{padding-top:68px}}
-@keyframes mitten{50%{transform:rotate(36deg)}}.wave .arm[style]{animation:mitten .55s 3}</style>
+@keyframes mitten{50%{transform:rotate(36deg)}}.wave .arm[style]{animation:mitten .55s 3}#mix{display:flex;gap:7px}
+#mix button{display:flex;align-items:center;gap:6px;padding:12px;font-size:15px}
+#mix button:after{content:"";width:32px;height:18px;border-radius:20px;background:radial-gradient(circle at 9px center,white 6px,transparent 7px),#788295}
+#mix [aria-checked=true]:after{background:radial-gradient(circle at 23px center,white 6px,transparent 7px),#6550b8}
+@media(max-width:440px){#mix{right:6px;gap:4px}#mix button,#back{font-size:13px;padding:13px 7px;gap:4px}#back{left:6px}}
+@media(max-width:345px){#mix button,#back{font-size:12px;padding-inline:5px}}
+</style>
 <div class=cloud></div><div class="cloud other"></div>
-<button id=sound aria-label="Äänet">♫ Äänet</button><button id=back hidden>‹ Kaverit</button>
+<div id=mix><button role=switch id=musicSwitch>Musiikki</button><button role=switch id=fxSwitch>Tehosteet</button></div><button id=back hidden>‹ Kaverit</button>
 <main><section style="width:min(100%,1150px)" id=home><h1>Lilja</h1><h2>Valitse oma kaverisi</h2><div id=friends></div>Napauta kaveria ja kysy jotain hassua!</section>
 <section id=play hidden><h2 id=msg aria-live=polite></h2><div id=hero></div><button id=ask>🎙 Kysy ääneen</button> <button id=draw>Arvo</button>
 <div id=tools><button data-a=wave>👋 Vilkuta</button><button data-a=joy>😊 Hymyile</button><button data-a=blue>😢 Sure</button></div><small>Vastaukset arvotaan leikissä. Puhetta ei tallenneta.</small></section></main>
@@ -89,19 +95,63 @@ ${pair('<ellipse cx="64" cy="184" rx="21" ry="14"/><ellipse cx="58" cy="178" rx=
 <g class="happy">${pair('<path d="M65 89Q74 73 83 89"/>')}<path fill="#fa7887" d="M89 93H111Q100 114 89 93Z"/></g>
 <g class="sad">${pair('<path d="M67 77L78 72"/><circle cx="74" cy="88" r="5" fill="#312843"/>')}<path d="M92 102Q100 94 108 102"/></g></g></g></g>
 <g class="arm"><ellipse cx="171" cy="143" rx="13" ry="27" transform="rotate(-26 171 143)"/></g></g></svg>`}
-let ctx,on=true,stream,timer,seq=0,busy=false,reset
+let ctx,fxBus,stream,timer,seq=0,busy=false,reset,voice=0
+function preference(key){
+ try{return localStorage.getItem('lilja.'+key)!=='off'}catch{return true}
+}
+let musicOn=preference('music'),fxOn=preference('fx')
+function syncMusic(){
+ if(musicOn&&!busy&&!document.hidden&&!$('play').hidden)$('music').play().catch(()=>{})
+ else $('music').pause()
+}
 function audio(){
-ctx??=new AudioContext();ctx.resume()
-if(on&&!busy&&!$('play').hidden)$('music').play().catch(()=>{})
+ if(!ctx){
+  ctx=new AudioContext()
+  fxBus=ctx.createGain()
+  fxBus.connect(ctx.destination)
+ }
+ ctx.resume()
+ syncMusic()
 }
-function pop(freq){
-if(!on)return
-let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime
-o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(freq*1.6,t+.12)
-g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.2)
-o.connect(g).connect(ctx.destination);o.start();o.stop(t+.21)
+function hush(){
+ if(fxBus){fxBus.disconnect();fxBus=ctx.createGain();fxBus.connect(ctx.destination)}
 }
-$('sound').onclick=()=>{on=!on;$('sound').textContent=on?'♫ Äänet':'Äänet pois';if(!on)$('music').pause();else{audio();pop(450)}}
+function chirp(action){
+ if(!fxOn||busy||document.hidden)return
+ hush()
+ const pitch=[1,1.12,1.24,.92,1.06,.76][voice]
+ const calls={
+  wave:[[510,970,.13],[620,1120,.16]],
+  joy:[[670,1020,.08],[770,1190,.09],[850,1270,.13]],
+  blue:[[620,320,.37]],
+  yes:[[520,820,.11],[710,1160,.18]],
+  no:[[680,470,.13],[530,350,.19]]
+ }
+ let t=ctx.currentTime
+ for(const [from,to,d] of calls[action]){
+  const o=ctx.createOscillator(),g=ctx.createGain()
+  o.frequency.setValueAtTime(from*pitch,t)
+  o.frequency.exponentialRampToValueAtTime(to*pitch,t+d*.72)
+  o.frequency.exponentialRampToValueAtTime(to*pitch*.89,t+d)
+  g.gain.setValueAtTime(0,t)
+  g.gain.linearRampToValueAtTime(.065,t+.014)
+  g.gain.exponentialRampToValueAtTime(.0001,t+d)
+  o.connect(g).connect(fxBus);o.start(t);o.stop(t+d)
+  t+=d+.04
+ }
+}
+for(const key of ['music','fx']){
+ const button=$(key+'Switch')
+ function render(value){button.setAttribute('aria-checked',String(value))}
+ render(key==='music'?musicOn:fxOn)
+ button.onclick=()=>{
+  const value=button.getAttribute('aria-checked')!=='true'
+  render(value)
+  try{localStorage.setItem('lilja.'+key,value?'on':'off')}catch{}
+  if(key==='music'){musicOn=value;syncMusic()}
+  else{fxOn=value;if(value){audio();chirp('wave')}else hush()}
+ }
+}
 function stop(){
 seq++;busy=false;clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());stream=null
 $('ask').textContent='🎙 Kysy ääneen'
@@ -109,21 +159,21 @@ $('ask').textContent='🎙 Kysy ääneen'
 function act(a,label){
 stop();audio();clearTimeout(reset)
 let h=$('hero');h.className='';void h.offsetWidth;h.className=a
-$('msg').textContent=label;pop(({yes:650,no:260,blue:200,joy:740})[a]||490)
+$('msg').textContent=label;chirp(a)
 reset=setTimeout(()=>{h.className='';$('msg').textContent='Kysy taas!'},3000)
 }
 names.forEach((name,i)=>{
 let el=document.createElement('button');el.innerHTML=pet(i)+'<b>'+name+'</b>'
-el.onclick=()=>{$('home').hidden=true;$('play').hidden=$('back').hidden=false;$('hero').innerHTML=pet(i).replaceAll('g'+i,'selected').replaceAll('p'+i,'porcelain');act('wave','Moi! Olen '+name+'.')}
+el.onclick=()=>{voice=i;$('home').hidden=true;$('play').hidden=$('back').hidden=false;$('hero').innerHTML=pet(i).replaceAll('g'+i,'selected').replaceAll('p'+i,'porcelain');act('wave','Moi! Olen '+name+'.')}
 $('friends').append(el)
 })
-$('back').onclick=()=>{stop();clearTimeout(reset);$('music').pause();$('play').hidden=$('back').hidden=true;$('home').hidden=false}
+$('back').onclick=()=>{stop();hush();clearTimeout(reset);$('music').pause();$('play').hidden=$('back').hidden=true;$('home').hidden=false}
 $('tools').onclick=e=>{let a=e.target.dataset.a;if(a)act(a,{wave:'Hei hei!',joy:'Hih!',blue:'Voi harmi…'}[a])}
 function answer(){Math.random()<.5?act('yes','Kyllä!'):act('no','Ei!')}
 $('draw').onclick=answer
 $('ask').onclick=async()=>{
 if(busy){stop();audio();$('msg').textContent='Kysy taas!';return}
-clearTimeout(reset);$('hero').className='';busy=true;let id=++seq
+clearTimeout(reset);$('hero').className='';busy=true;hush();let id=++seq
 $('music').pause();$('ask').textContent='Peruuta';$('msg').textContent='Salli mikrofonin käyttö'
 try{
 audio()
